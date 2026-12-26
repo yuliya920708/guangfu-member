@@ -10,10 +10,13 @@ const SCOPE=new URL(self.registration.scope).pathname;
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin||e.request.method!=='GET'||!u.pathname.startsWith(SCOPE))return;
  let rel=decodeURIComponent(u.pathname.slice(SCOPE.length));if(rel===''||rel==='index.html'||rel==='sw.js'||rel==='404.html'||rel.endsWith('.enc'))return;
  if(rel.endsWith('/'))rel+='index.html';e.respondWith(serve(e.request,rel))});
-async function plain(rel){if(MEM.has(rel)){const v=MEM.get(rel);MEM.delete(rel);MEM.set(rel,v);return v}
- const key=await getKey();if(!key)return 'nokey';const r=await fetch(SCOPE+encodeURI(rel)+'.enc');if(!r.ok)return null;const b=await r.arrayBuffer();
+// 每次都跟伺服器確認有沒有新版（cache:'no-cache'，沒變只回 304，很省）；ETag 一樣才用記憶體裡解好的，網站更新後重新整理就看得到（12/26）
+async function plain(rel){const key=await getKey();if(!key)return 'nokey';
+ const r=await fetch(SCOPE+encodeURI(rel)+'.enc',{cache:'no-cache'});if(!r.ok)return null;const tag=r.headers.get('etag')||'';
+ const c=MEM.get(rel);if(c&&tag&&c.tag===tag){MEM.delete(rel);MEM.set(rel,c);return c.p}
+ const b=await r.arrayBuffer();
  let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},key,new Uint8Array(b,12))}catch(x){return 'nokey'}
- MEM.set(rel,p);let s=0;for(const v of MEM.values())s+=v.byteLength;while(s>40e6&&MEM.size>1){const[k,v]=MEM.entries().next().value;MEM.delete(k);s-=v.byteLength}return p}
+ MEM.set(rel,{p,tag});let s=0;for(const v of MEM.values())s+=v.p.byteLength;while(s>40e6&&MEM.size>1){const[k,v]=MEM.entries().next().value;MEM.delete(k);s-=v.p.byteLength}return p}
 async function serve(req,rel){const p=await plain(rel);
  if(p==='nokey'){if(req.mode==='navigate')return Response.redirect(SCOPE+'index.html'+(new URL(req.url).hash||''),302);return new Response('',{status:403})}
  if(!p)return new Response('找不到',{status:404});const ty=T[rel.split('.').pop().toLowerCase()]||'application/octet-stream',n=p.byteLength;
