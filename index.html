@@ -1,29 +1,78 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>光復國小管樂團｜團員專區</title>
-<style>body{margin:0;font:18px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#bfe1fb;color:#14213d;display:flex;min-height:100vh;align-items:center;justify-content:center}
-main{width:min(92vw,380px);text-align:center}h1{font-size:28px;margin:0 0 4px}p{margin:8px 0}
-input{box-sizing:border-box;width:100%;font-size:24px;padding:12px;border:3px solid #14213d;border-radius:14px;text-align:center;margin:14px 0 10px}
-button{width:100%;font-size:22px;font-weight:700;padding:12px;border:3px solid #14213d;border-radius:14px;background:#fff;box-shadow:0 5px 0 #14213d;cursor:pointer}
-button:active{transform:translateY(3px);box-shadow:0 2px 0 #14213d}#msg{min-height:1.6em;color:#b00020;font-weight:700}.s{font-size:15px;color:#3a4a6b}</style></head>
-<body><main><h1>團員專區</h1><p class="s">光復國小管樂團</p>
-<form id="f" hidden><label for="c">輸入代號</label><input id="c" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" required><button>進入</button><p id="msg" role="status" aria-live="polite"></p><p class="s">代號問助教。同一支手機只要輸入一次。只限團員、家長、老師與助教使用，請勿轉傳。</p></form>
-<div id="w"><p>載入中…</p></div><div id="no" hidden><p><b>這個瀏覽器打不開。</b></p><p>請用 <b>Safari</b> 或 <b>Chrome</b> 打開這個網址。</p><p class="s">在 LINE 裡打開的話：按右上角「⋯」→「用預設瀏覽器開啟」。</p></div></main>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFDF7"><title>光復國小管樂團｜團員專區</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:#FFFDF7;color:#1f2a44;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+main{width:min(100%,380px)}
+.hd{text-align:center;margin-bottom:18px}.hd .e{font-size:44px;line-height:1}.hd h1{font-size:26px;margin:6px 0 0;color:#2B4C7E}.hd p{margin:2px 0 0;color:#6b7280;font-size:15px}
+.card{background:#fff;border:1px solid #eadfc8;border-top:5px solid #FFCC33;border-radius:16px;padding:20px 18px;box-shadow:0 6px 18px rgba(43,76,126,.08)}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 4px;color:#2B4C7E}
+input{width:100%;font:inherit;font-size:18px;padding:11px 12px;border:1.5px solid #cfd6e4;border-radius:12px;margin:0 0 14px;background:#fff}
+input:focus{outline:3px solid #FFE3D6;border-color:#E8552B}
+button{width:100%;font:inherit;font-size:19px;font-weight:700;padding:12px;border:0;border-radius:12px;background:#E8552B;color:#fff;cursor:pointer}
+button:disabled{opacity:.6}
+#msg,#msg2{min-height:1.5em;margin:10px 0 0;color:#D9483B;font-weight:700;text-align:center;font-size:15px}
+.s{font-size:14px;color:#6b7280;margin:12px 0 0;text-align:center}
+.alt{text-align:center;margin-top:16px;font-size:15px}.alt a{color:#2B4C7E}
+</style></head>
+<body><main>
+<div class="hd"><div class="e">🎺</div><h1>團員專區</h1><p>光復國小管樂團</p></div>
+
+<form id="f" class="card" hidden autocomplete="on">
+  <label for="u">琴房帳號</label><input id="u" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例如：s1101" required>
+  <label for="p">密碼</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+  <button>登入</button><p id="msg" role="status" aria-live="polite"></p>
+  <p class="s">跟琴房預約同一組帳號（家長和孩子共用）。<br>這支手機登入一次就會記住。</p>
+</form>
+<p class="alt" id="altA" hidden><a href="#" id="toCode">沒有琴房帳號？用團員代號進入</a></p>
+
+<form id="g" class="card" hidden>
+  <label for="c">團員代號</label><input id="c" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+  <button>進入</button><p id="msg2" role="status" aria-live="polite"></p>
+  <p class="s">代號問助教。用代號進來不能預約琴房，請假、報修要自己打名字。</p>
+</form>
+<p class="alt" id="altB" hidden><a href="#" id="toLogin">← 用琴房帳號登入</a></p>
+
+<div id="w" class="s"><p>載入中…</p></div>
+<div id="no" class="card" hidden><p><b>這個瀏覽器打不開。</b></p><p>請用 <b>Safari</b> 或 <b>Chrome</b> 打開這個網址。</p><p class="s">在 LINE 裡打開的話：按右上角「⋯」→「用預設瀏覽器開啟」。</p></div>
+<p class="s">只限團員、家長、老師與助教使用，請勿轉傳。</p>
+</main>
 <script>
-const SALT='dbcoeWTWjC+sZS7j8+Z3Fg==',IT=150000,$=s=>document.querySelector(s);
+const SALT='dbcoeWTWjC+sZS7j8+Z3Fg==',IT=150000,SBU='https://jovcjaecmqnierjfqqpc.supabase.co',SBK='sb_publishable_2XF0ZYR5grx5tra9jqzsPw_xI9DRzsW',DOM='guangfu.local',$=s=>document.querySelector(s);
 const go=()=>location.replace('app.html'+location.hash);
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('gf-member-key',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const put=async v=>{const d=await idb();await new Promise(ok=>{const t=d.transaction('k','readwrite');v?t.objectStore('k').put(v,'k'):t.objectStore('k').delete('k');t.oncomplete=ok;t.onerror=ok})};
 const sw=()=>navigator.serviceWorker.controller;
 const test=async()=>{sw()&&sw().postMessage('rekey');try{const r=await fetch('check.txt?'+Date.now(),{cache:'no-store'});return r.ok&&(await r.text())==='ok'}catch(e){return false}};
+// 代號 → 解密金鑰（跟 publish.mjs 一樣的算法）
+const unlock=async code=>{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.replace(/\s/g,'').toLowerCase()),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(atob(SALT),c=>c.charCodeAt(0)),iterations:IT,hash:'SHA-256'},base,256);
+ await put(new Uint8Array(bits));if(await test())return true;await put(null);sw()&&sw().postMessage('rekey');return false};
+const show=w=>{$('#w').hidden=true;for(const[i,on]of[['#f',w==='login'],['#altA',w==='login'],['#g',w==='code'],['#altB',w==='code']])$(i).hidden=!on;(w==='login'?$('#u'):$('#c')).focus()};
+const hasId=()=>localStorage.getItem('gf-auth')||localStorage.getItem('gf-noacct');
 (async()=>{if(!('serviceWorker' in navigator)||!(window.crypto&&crypto.subtle)||!window.indexedDB){$('#w').hidden=true;$('#no').hidden=false;return}
  try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
   if(!sw())await Promise.race([new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true})),new Promise(r=>setTimeout(r,3000))]);
   if(!sw()){if(!sessionStorage.getItem('rl')){sessionStorage.setItem('rl',1);location.reload();return}throw 0}}
  catch(e){$('#w').hidden=true;$('#no').hidden=false;return}
- if(await test())return go();$('#w').hidden=true;$('#f').hidden=false;$('#c').focus()})();
-$('#f').onsubmit=async e=>{e.preventDefault();const b=$('#f button');b.disabled=true;$('#msg').textContent='確認中…';
- const code=$('#c').value.replace(/\s/g,'').toLowerCase(),enc=new TextEncoder();
- const base=await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveBits']);
- const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(atob(SALT),c=>c.charCodeAt(0)),iterations:IT,hash:'SHA-256'},base,256);
- await put(new Uint8Array(bits));if(await test())return go();await put(null);sw()&&sw().postMessage('rekey');
- $('#msg').textContent='代號不對，再試一次。';b.disabled=false;$('#c').select()};
+ // 已經登入過（琴房帳號或代號）而且鑰匙還能用 → 直接進去；12/26 前只用代號進來的人，會請他用琴房帳號登入一次
+ if(hasId()&&await test())return go();show('login')})();
+$('#toCode').onclick=e=>{e.preventDefault();show('code')};$('#toLogin').onclick=e=>{e.preventDefault();show('login')};
+
+// 琴房帳號登入：Supabase 驗證 → get_portal_keys() 拿團員代號（助教帳號另外拿助教代號）→ 解開網站
+$('#f').onsubmit=async e=>{e.preventDefault();const b=$('#f button'),m=$('#msg');b.disabled=true;m.textContent='登入中…';
+ try{const acc=$('#u').value.trim().toLowerCase(),email=acc.includes('@')?acc:acc+'@'+DOM;
+  const r=await fetch(SBU+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({email,password:$('#p').value})});
+  const t=await r.json().catch(()=>({}));
+  if(!r.ok){m.textContent=r.status===400?'帳號或密碼不對，再試一次。':'連不上琴房系統，請稍後再試。';b.disabled=false;return}
+  const k=await fetch(SBU+'/rest/v1/rpc/get_portal_keys',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+t.access_token,'Content-Type':'application/json'},body:'{}'}).then(x=>x.ok?x.json():null).catch(()=>null);
+  if(!k||!k.member){m.textContent='這個帳號目前不能使用，請找助教。';b.disabled=false;return}
+  if(!await unlock(k.member)){m.textContent='系統設定有問題，請告訴助教（代號對不上）。';b.disabled=false;return}
+  localStorage.setItem('gf-auth',JSON.stringify({at:t.access_token,rt:t.refresh_token,exp:t.expires_at,uid:t.user.id,me:k.me,staff:k.staff||null}));
+  localStorage.removeItem('gf-noacct');go()}
+ catch(x){m.textContent='連不上琴房系統，請稍後再試。';b.disabled=false}};
+
+// 沒有琴房帳號：用團員代號（舊方法）
+$('#g').onsubmit=async e=>{e.preventDefault();const b=$('#g button'),m=$('#msg2');b.disabled=true;m.textContent='確認中…';
+ if(await unlock($('#c').value)){localStorage.setItem('gf-noacct','1');localStorage.removeItem('gf-auth');return go()}
+ m.textContent='代號不對，再試一次。';b.disabled=false;$('#c').select()};
 </script></body></html>
