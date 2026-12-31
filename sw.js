@@ -8,7 +8,7 @@ async function getKey(){if(KEY)return KEY;const d=await idb();const raw=await ne
 const T={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json',mp3:'audio/mpeg',png:'image/png',svg:'image/svg+xml',jpg:'image/jpeg',pdf:'application/pdf',mp4:'video/mp4',webp:'image/webp',ico:'image/x-icon'};
 const SCOPE=new URL(self.registration.scope).pathname;
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin||e.request.method!=='GET'||!u.pathname.startsWith(SCOPE))return;
- let rel=decodeURIComponent(u.pathname.slice(SCOPE.length));if(rel===''||rel==='index.html'||rel==='sw.js'||rel==='404.html'||rel.endsWith('.enc'))return;
+ let rel=decodeURIComponent(u.pathname.slice(SCOPE.length));if(rel===''||rel==='index.html'||rel==='sw.js'||rel==='404.html'||rel.endsWith('.enc')||rel.startsWith('songs/'))return; // songs/＝指揮選曲頁，沒加密
  if(rel.endsWith('/'))rel+='index.html';e.respondWith(serve(e.request,rel))});
 // 每次都跟伺服器確認有沒有新版（cache:'no-cache'，沒變只回 304，很省）；ETag 一樣才用記憶體裡解好的，網站更新後重新整理就看得到（12/26）
 async function plain(rel){const key=await getKey();if(!key)return 'nokey';
